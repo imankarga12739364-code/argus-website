@@ -1,0 +1,992 @@
+> 𝐍:
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آرگوس | تیم امنیت سایبری</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#04060c;
+  --cyan:#00e5ff;
+  --green:#39ff14;
+  --violet:#7c4dff;
+  --txt:#d7e3f4;
+  --muted:#7d8ba3;
+  --card:rgba(10,18,32,.78);
+  --line:rgba(0,229,255,.18);
+  --glow:0 0 24px rgba(0,229,255,.25);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  overflow-x:hidden;
+  line-height:1.9;
+  min-height:100vh;
+}
+
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  display:block;
+}
+
+.bg-glow{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 80% -10%,rgba(124,77,255,.22),transparent 70%),
+    radial-gradient(800px 500px at 10% 20%,rgba(0,229,255,.14),transparent 70%),
+    radial-gradient(700px 400px at 50% 110%,rgba(57,255,20,.10),transparent 70%);
+}
+
+.grid-floor{
+  position:fixed;
+  left:-25%;
+  right:-25%;
+  bottom:-10%;
+  height:60vh;
+  z-index:-1;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:60px 60px;
+  transform:perspective(420px) rotateX(70deg);
+  mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  opacity:.55;
+  pointer-events:none;
+}
+
+/* Header */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(4,6,12,.82);
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  max-width:1180px;
+  margin:auto;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--txt);
+}
+
+.brand .eye{
+  width:38px;
+  height:38px;
+  filter:drop-shadow(0 0 8px var(--cyan));
+}
+
+.brand b{font-size:1.15rem}
+.brand small{
+  color:var(--muted);
+  font-size:.68rem;
+  display:block;
+  line-height:1;
+  margin-top:2px;
+}
+
+.nav-links{
+  display:flex;
+  gap:26px;
+  margin-inline-start:auto;
+}
+
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.92rem;
+  transition:.25s;
+}
+
+.nav-links a:hover{color:var(--cyan)}
+
+.burger{
+  display:none;
+  background:none;
+  border:1px solid var(--line);
+  color:var(--cyan);
+  border-radius:10px;
+  padding:6px 10px;
+  font-size:1.2rem;
+  cursor:pointer;
+  margin-inline-start:auto;
+}
+
+/* Buttons */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:11px 22px;
+  border-radius:12px;
+  border:1px solid var(--cyan);
+  color:#031018;
+  text-decoration:none;
+  font-weight:600;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  cursor:pointer;
+  transition:.28s;
+  font-family:inherit;
+  font-size:.9rem;
+}
+
+.btn:hover{
+  box-shadow:0 0 26px rgba(0,229,255,.5);
+  transform:translateY(-2px);
+}
+
+.btn-ghost{
+  background:transparent;
+  color:var(--cyan);
+  border:1px solid var(--line);
+}
+
+.btn-ghost:hover{
+  background:rgba(0,229,255,.08);
+  box-shadow:var(--glow);
+}
+
+/* Sections */
+
+section{
+  max-width:1180px;
+  margin:auto;
+  padding:90px 22px;
+  position:relative;
+}
+
+.sec-title{
+  font-size:1.85rem;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.sec-title::before{
+  content:'';
+  width:5px;
+  height:30px;
+  border-radius:4px;
+  background:linear-gradient(var(--cyan),var(--green));
+  box-shadow:var(--glow);
+}
+
+.sec-sub{
+  color:var(--muted);
+  font-size:.92rem;
+  margin-bottom:40px;
+}
+
+/* Hero */
+
+> 𝐍:
+#hero{
+  padding-top:80px;
+  text-align:center;
+  min-height:88vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.badge-top{
+  font-family:'Share Tech Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:2px;
+  color:var(--green);
+  border:1px solid rgba(57,255,20,.3);
+  border-radius:999px;
+  padding:6px 16px;
+  margin-bottom:24px;
+  background:rgba(57,255,20,.05);
+}
+
+.glitch{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(3rem,11vw,7rem);
+  font-weight:400;
+  letter-spacing:.12em;
+  color:#fff;
+  position:relative;
+  text-shadow:0 0 30px rgba(0,229,255,.55);
+  line-height:1.1;
+}
+
+.glitch::before,
+.glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  background:var(--bg);
+}
+
+.glitch::before{
+  color:var(--cyan);
+  animation:g1 3.2s infinite linear alternate-reverse;
+}
+
+.glitch::after{
+  color:var(--green);
+  animation:g2 2.6s infinite linear alternate-reverse;
+}
+
+@keyframes g1{
+  0%,92%,100%{clip-path:inset(100% 0 0 0);transform:translate(0)}
+  93%{clip-path:inset(10% 0 70% 0);transform:translate(-4px,2px)}
+  96%{clip-path:inset(60% 0 20% 0);transform:translate(4px,-2px)}
+}
+
+@keyframes g2{
+  0%,90%,100%{clip-path:inset(100% 0 0 0);transform:translate(0)}
+  91%{clip-path:inset(40% 0 40% 0);transform:translate(5px,0)}
+  95%{clip-path:inset(75% 0 5% 0);transform:translate(-5px,0)}
+}
+
+.hero-fa{
+  font-size:clamp(1.1rem,3vw,1.6rem);
+  font-weight:800;
+  margin-top:12px;
+  color:#fff;
+}
+
+.hero-desc{
+  color:var(--muted);
+  max-width:640px;
+  margin:18px auto 30px;
+  font-size:.98rem;
+}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:34px;
+}
+
+.chip{
+  font-family:'Share Tech Mono',monospace;
+  font-size:.75rem;
+  padding:6px 14px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  color:var(--cyan);
+  background:rgba(0,229,255,.05);
+}
+
+/* Terminal */
+
+.terminal{
+  width:min(660px,100%);
+  text-align:right;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(3,7,14,.92);
+  box-shadow:0 20px 60px rgba(0,0,0,.6),var(--glow);
+  overflow:hidden;
+  margin-top:30px;
+}
+
+.term-bar{
+  display:flex;
+  gap:7px;
+  padding:11px 14px;
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.02);
+}
+
+.term-bar i{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  display:block;
+}
+
+.term-bar i:nth-child(1){background:#ff5f56}
+.term-bar i:nth-child(2){background:#ffbd2e}
+.term-bar i:nth-child(3){background:#27c93f}
+
+.term-body{
+  padding:16px 18px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:.8rem;
+  color:var(--green);
+  direction:ltr;
+  text-align:left;
+  min-height:118px;
+  line-height:1.9;
+}
+
+.term-body .cmd{color:var(--cyan)}
+
+.cursor{
+  display:inline-block;
+  width:8px;
+  height:14px;
+  background:var(--green);
+  vertical-align:middle;
+  animation:blink 1s steps(2) infinite;
+}
+
+@keyframes blink{50%{opacity:0}}
+
+/* About */
+
+.about-box{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:32px;
+  background:var(--card);
+  backdrop-filter:blur(8px);
+  position:relative;
+  overflow:hidden;
+}
+
+.about-box p{
+  color:var(--txt);
+  font-size:1rem;
+  max-width:900px;
+}
+
+.about-box .legal{
+  margin-top:18px;
+  padding:16px 20px;
+  border-right:3px solid var(--green);
+  background:rgba(57,255,20,.05);
+  border-radius:10px;
+  color:#bfe9c8;
+  font-size:.94rem;
+}
+
+/* Members */
+
+.members-head{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:center;
+  margin-bottom:26px;
+}
+
+.members-head .sec-sub{margin:0}
+
+.members-head .spacer{margin-inline-start:auto}
+
+.grid{
+  display:grid;
+  gap:18px;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+}
+
+.member{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  background:var(--card);
+  position:relative;
+  transition:.3s;
+  overflow:hidden;
+  backdrop-filter:blur(6px);
+}
+
+.member:hover{
+  transform:translateY(-6px);
+  border-color:var(--cyan);
+  box-shadow:0 18px 44px rgba(0,229,255,.15);
+}
+
+> 𝐍:
+.member::after{
+  content:'';
+  position:absolute;
+  inset:auto 0 0 0;
+  height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  transform:scaleX(0);
+  transition:.35s;
+  transform-origin:right;
+}
+
+.member:hover::after{transform:scaleX(1)}
+
+.avatar{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-family:'Share Tech Mono',monospace;
+  font-size:1.4rem;
+  color:#031018;
+  font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  margin-bottom:14px;
+  box-shadow:0 0 20px rgba(0,229,255,.35);
+}
+
+.member h4{font-size:1.02rem;margin-bottom:4px}
+.member .role{color:var(--muted);font-size:.82rem}
+.member .description{color:var(--txt);font-size:.85rem;margin-top:10px}
+
+.member .tag{
+  display:inline-block;
+  margin-top:12px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:.68rem;
+  padding:3px 10px;
+  border-radius:6px;
+  border:1px solid rgba(124,77,255,.4);
+  color:#b39dff;
+  background:rgba(124,77,255,.1);
+}
+
+/* Achievements */
+
+.ach-grid{
+  display:grid;
+  gap:18px;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+}
+
+.ach{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  background:var(--card);
+  display:flex;
+  gap:16px;
+  transition:.3s;
+  backdrop-filter:blur(6px);
+}
+
+.ach:hover{
+  border-color:var(--green);
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(57,255,20,.1);
+}
+
+.ach .ico{
+  min-width:46px;
+  height:46px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  background:rgba(57,255,20,.1);
+  border:1px solid rgba(57,255,20,.25);
+}
+
+.ach h4{font-size:.98rem;margin-bottom:4px}
+.ach p{color:var(--muted);font-size:.84rem}
+.ach .yr{
+  font-family:'Share Tech Mono',monospace;
+  font-size:.7rem;
+  color:var(--green);
+  margin-top:8px;
+  display:block;
+}
+
+/* Contact */
+
+.contact-grid{
+  display:grid;
+  gap:18px;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+}
+
+.cc{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:26px;
+  background:var(--card);
+  text-align:center;
+  transition:.3s;
+  text-decoration:none;
+  color:inherit;
+  display:block;
+}
+
+.cc:hover{
+  border-color:var(--cyan);
+  box-shadow:var(--glow);
+  transform:translateY(-4px);
+}
+
+.cc .ico{font-size:1.8rem;margin-bottom:10px}
+.cc b{display:block;margin-bottom:6px;font-size:.95rem}
+
+.cc span{
+  color:var(--muted);
+  font-size:.82rem;
+  direction:ltr;
+  display:block;
+  font-family:'Share Tech Mono',monospace;
+  overflow-wrap:anywhere;
+}
+
+.notice{
+  margin-top:28px;
+  padding:20px 24px;
+  border-radius:14px;
+  border:1px solid rgba(255,189,46,.3);
+  background:rgba(255,189,46,.06);
+  color:#ffd98a;
+  font-size:.88rem;
+}
+
+/* Visitor timer */
+
+.visitor-timer{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:20px;
+  padding:7px 14px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:var(--green);
+  background:rgba(0,0,0,.25);
+  font-family:'Share Tech Mono',monospace;
+  font-size:.78rem;
+}
+
+/* Footer */
+
+footer{
+  border-top:1px solid var(--line);
+  padding:34px 22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.82rem;
+  background:rgba(4,6,12,.6);
+}
+
+footer b{color:var(--cyan)}
+
+/* Top button */
+
+#toTop{
+  position:fixed;
+  bottom:26px;
+  left:26px;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:rgba(0,229,255,.1);
+  color:var(--cyan);
+  font-size:1.1rem;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  backdrop-filter:blur(8px);
+  z-index:60;
+}
+
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* Reveal */
+
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:.7s cubic-bezier(.2,.7,.3,1);
+}
+
+.reveal.in{
+  opacity:1;
+  transform:none;
+}
+
+/* Admin */
+
+.admin-open{
+  position:fixed;
+  left:18px;
+  bottom:82px;
+  z-index:200;
+  padding:9px 15px;
+  border:1px solid var(--cyan);
+  border-radius:9px;
+  background:#102a34;
+  color:var(--cyan);
+  cursor:pointer;
+  font-family:inherit;
+  box-shadow:var(--glow);
+}
+
+> 𝐍:
+.admin-panel{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(3,7,15,.97);
+  backdrop-filter:blur(20px);
+  display:none;
+  overflow-y:auto;
+  padding:20px 12px;
+}
+
+.admin-panel.active{display:block}
+
+.admin-box{
+  max-width:850px;
+  margin:20px auto;
+  padding:25px;
+  background:#101b2a;
+  border:1px solid var(--cyan);
+  border-radius:16px;
+}
+
+.admin-box h2{
+  color:var(--cyan);
+  margin-bottom:20px;
+}
+
+.admin-box h3{
+  margin:25px 0 10px;
+  color:#8cffb7;
+}
+
+.admin-box input,
+.admin-box textarea{
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  background:#07111c;
+  color:white;
+  border:1px solid #294354;
+  border-radius:8px;
+  font-family:inherit;
+  outline:none;
+}
+
+.admin-box input:focus,
+.admin-box textarea:focus{
+  border-color:var(--cyan);
+}
+
+.admin-box textarea{min-height:90px;resize:vertical}
+
+.admin-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.admin-btn{
+  padding:10px 17px;
+  border-radius:8px;
+  border:1px solid var(--cyan);
+  background:#102a34;
+  color:var(--cyan);
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.admin-btn:hover{
+  background:var(--cyan);
+  color:#07111c;
+}
+
+.admin-item{
+  padding:14px;
+  margin:10px 0;
+  border:1px solid #294354;
+  border-radius:10px;
+}
+
+.admin-item strong{
+  display:block;
+  color:var(--cyan);
+  margin-bottom:8px;
+}
+
+.admin-color{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px;
+}
+
+.admin-color label{
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.admin-color input{height:45px}
+
+#adminMessage{
+  color:var(--green);
+  margin-top:15px;
+}
+
+@media(max-width:900px){
+  .admin-box{padding:18px}
+}
+
+@media(max-width:760px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:100%;
+    right:0;
+    left:0;
+    flex-direction:column;
+    gap:0;
+    background:rgba(4,6,12,.97);
+    border-bottom:1px solid var(--line);
+    padding:10px 22px 18px;
+  }
+
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 0}
+  .burger{display:block}
+  section{padding:64px 18px}
+  .about-box{padding:22px}
+  .admin-open{bottom:78px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="bg-glow"></div>
+<div class="grid-floor"></div>
+
+<header>
+  <nav class="nav">
+    <a href="#hero" class="brand">
+      <svg class="eye" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#00e5ff"/>
+            <stop offset="1" stop-color="#39ff14"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 13c13 0 23 10 27 19-4 9-14 19-27 19S9 41 5 32c4-9 14-19 27-19z"
+              fill="none" stroke="url(#lg)" stroke-width="2.6"/>
+        <circle cx="32" cy="32" r="8.5" fill="none" stroke="url(#lg)" stroke-width="2.6"/>
+        <circle cx="32" cy="32" r="3" fill="#39ff14"/>
+      </svg>
+      <span>
+        <b>آرگوس</b>
+        <small>ARGUS SECURITY TEAM</small>
+      </span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="منو">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#about">درباره ما</a>
+      <a href="#members">اعضا</a>
+      <a href="#achievements">افتخارات</a>
+      <a href="#contact">ارتباط با ما</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section id="hero">
+  <div class="badge-top">RESPONSIBLE DISCLOSURE • CTF • DEFENSE</div>
+
+  <h1 class="glitch" id="heroTitle" data-text="ARGUS">ARGUS</h1>
+
+  <div class="hero-fa" id="heroSubtitle">تیم امنیت سایبری آرگوس</div>
+
+  <p class="hero-desc" id="heroDescription">
+    چشمی همیشه بیدار در دنیای سایبری — یادگیری، دفاع، پژوهش و گزارش مسئولانه.
+  </p>
+
+  <div class="chips">
+    <span class="chip">Red Team</span>
+    <span class="chip">Blue Team</span>
+    <span class="chip">CTF</span>
+    <span class="chip">Malware Analysis</span>
+    <span class="chip">DFIR</span>
+    <span class="chip">Web Security</span>
+  </div>
+
+> 𝐍:
+<a href="#members" class="btn">مشاهده اعضای تیم ↓</a>
+
+  <div class="terminal">
+    <div class="term-bar"><i></i><i></i><i></i></div>
+    <div class="term-body">
+      <span id="typed"></span><span class="cursor"></span>
+    </div>
+  </div>
+
+  <div class="visitor-timer">
+    <span>SESSION TIME:</span>
+    <span id="visitorTime">00:00:00</span>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="sec-title reveal" id="aboutTitle">درباره تیم</h2>
+  <p class="sec-sub reveal" id="aboutSubtitle">
+    ما کی هستیم و چه خطی را دنبال می‌کنیم
+  </p>
+
+  <div class="about-box reveal">
+    <p id="aboutText">
+      تیم آرگوس مجموعه‌ای از علاقه‌مندان به امنیت سایبری است که با تمرکز بر آموزش،
+      پژوهش و دفاع، در کنار هم رشد می‌کنیم. هدف ما یادگیری اصولی و کمک به ساختن
+      فضای دیجیتال امن‌تر است.
+    </p>
+
+    <div class="legal" id="legalText">
+      ما در چارچوب قانون فعالیت می‌کنیم. هدف ما یادگیری امنیت سایبری، دفاع،
+      CTF و گزارش مسئولانه است. هیچ فعالیت غیرمجاز یا نقض حریم خصوصی پذیرفته نیست.
+    </div>
+  </div>
+</section>
+
+<section id="members">
+  <h2 class="sec-title reveal" id="membersTitle">اعضای تیم</h2>
+
+  <div class="members-head reveal">
+    <p class="sec-sub" id="membersSubtitle">معرفی اعضا و حوزه‌های فعالیت</p>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="grid" id="membersGrid"></div>
+</section>
+
+<section id="achievements">
+  <h2 class="sec-title reveal" id="achievementsTitle">افتخارات و دستاوردها</h2>
+
+  <p class="sec-sub reveal" id="achievementsSubtitle">
+    فعالیت‌ها، پروژه‌ها و دستاوردهای تیم
+  </p>
+
+  <div class="ach-grid" id="achievementsGrid"></div>
+</section>
+
+<section id="contact">
+  <h2 class="sec-title reveal" id="contactTitle">ارتباط با ما</h2>
+
+  <p class="sec-sub reveal" id="contactSubtitle">
+    پشتیبانی، همکاری و ارتباط با تیم
+  </p>
+
+  <div class="contact-grid">
+
+    <a class="cc reveal" id="emailCard" href="mailto:">
+      <div class="ico">✉️</div>
+      <b>ایمیل پشتیبانی</b>
+      <span id="emailText">ایمیل ثبت نشده</span>
+    </a>
+
+    <a class="cc reveal" id="telegramCard" href="#" target="_blank" rel="noopener">
+      <div class="ico">💬</div>
+      <b>تلگرام</b>
+      <span id="telegramText">لینک ثبت نشده</span>
+    </a>
+
+    <a class="cc reveal" href="#">
+      <div class="ico">🔑</div>
+      <b>کلید PGP</b>
+      <span>در حال آماده‌سازی</span>
+    </a>
+
+    <a class="cc reveal" href="#">
+      <div class="ico">🐙</div>
+      <b>گیت‌هاب تیم</b>
+      <span>لینک در آینده اضافه می‌شود</span>
+    </a>
+
+  </div>
+
+  <div class="notice reveal" id="contactNotice">
+    ⚠️ برای گزارش مسئولانه آسیب‌پذیری، لطفاً فقط از کانال‌های رسمی استفاده کنید.
+    ما به درخواست‌های غیرقانونی یا تست بدون مجوز پاسخ نمی‌دهیم.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="currentYear">2026</span>
+  <b>آرگوس</b> — تیم امنیت سایبری
+</footer>
+
+<button id="toTop" aria-label="بازگشت به بالا">↑</button>
+
+<button class="admin-open" onclick="openAdmin()">⚙ مدیریت سایت</button>
+
+<!-- Admin panel -->
+
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box">
+
+    <h2>ARGUS | پنل مدیریت</h2>
+
+    <p style="color:#7d8ba3;font-size:.85rem">
+      تغییرات را ویرایش کنید و در پایان روی ذخیره تغییرات بزنید.
+    </p>
+
+    <h3>عنوان اصلی سایت</h3>
+    <input id="adminTitle" placeholder="عنوان انگلیسی">
+    <input id="adminSubtitle" placeholder="زیرعنوان فارسی">
+    <textarea id="adminDescription" placeholder="توضیحات اصلی"></textarea>
+
+    <h3>بخش درباره ما</h3>
+    <input id="adminAboutTitle" placeholder="عنوان بخش">
+    <input id="adminAboutSubtitle" placeholder="زیرعنوان بخش">
+    <textarea id="adminAboutText" placeholder="توضیحات درباره تیم"></textarea>
+    <textarea id="adminLegal" placeholder="متن قوانین و مسئولیت‌پذیری"></textarea>
+
+    <h3>مدیریت اعضا</h3>
+    <div id="adminMembers"></div>
+    <button class="admin-btn" onclick="adminAddMember()">+ افزودن عضو</button>
+
+    <h
